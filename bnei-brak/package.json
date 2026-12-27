@@ -1,0 +1,15 @@
+{
+  "name": "omer-bnei-brak-comic",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Journey to Bnei Brak - interactive Hebrew comic reader with Hasidic niggunim",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "optimize": "python3 scripts/optimize_images.py && npm run thumbs",
+    "thumbs": "node scripts/bake_thumbs.js",
+    "music": "python3 scripts/make_music.py",
+    "voices": "python3 scripts/pack_voices.py",
+    "test": "node --test",
+    "clean": "python3 scripts/clean_pages.py"
+  }
+}
