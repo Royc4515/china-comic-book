@@ -3,251 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Roy's China Adventure — ספר קומיקס וירטואלי</title>
-  <meta name="description" content="רומן גרפי אינטראקטיבי של 12 פרקים: מסע של 14 ימים בסין עם רועי, ג'ין, מאי ולאו פנג.">
-  <meta name="theme-color" content="#06070a">
-  <meta name="color-scheme" content="dark">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="China Comic">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="format-detection" content="telephone=no">
-  <meta property="og:title" content="Roy's China Adventure">
-  <meta property="og:description" content="רומן גרפי אינטראקטיבי — 12 פרקים, 14 ימים, סין.">
+  <title>הקומיקסים של רועי</title>
+  <meta name="description" content="כל הקומיקסים של רועי במקום אחד, לקריאה בטלפון או במחשב.">
+  <meta name="theme-color" content="#ffd02e">
+  <meta property="og:title" content="הקומיקסים של רועי">
+  <meta property="og:description" content="כל הקומיקסים במקום אחד, לקריאה בטלפון או במחשב.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://royc4515.github.io/china-comic-book/assets/og-image.jpg">
+  <meta property="og:url" content="https://royc4515.github.io/china-comic-book/">
+  <meta property="og:image" content="https://royc4515.github.io/china-comic-book/hub/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Roy's China Adventure — כריכת הקומיקס">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://royc4515.github.io/china-comic-book/assets/og-image.jpg">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" type="image/png" href="icons/icon-192.png">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Non-blocking: the book paints immediately with system fonts, then Heebo/Bangers swap in -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Heebo:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Heebo:wght@400;600;800&display=swap"></noscript>
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/hud.css">
+  <link rel="icon" type="image/png" href="hub/icon-192.png">
+  <link rel="apple-touch-icon" href="hub/icon-192.png">
+  <link rel="stylesheet" href="hub/hub.css">
 </head>
-<body class="is-splash">
-
-  <!-- Icon sprite -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></symbol>
-      <symbol id="i-sound-full" viewBox="0 0 24 24"><path d="M4 9.5v5h3.8L13 18.5v-13L7.8 9.5H4z"/><path d="M16.2 9a4.2 4.2 0 010 6M18.8 6.4a8 8 0 010 11.2"/></symbol>
-      <symbol id="i-sound-fx" viewBox="0 0 24 24"><path d="M4 9.5v5h3.8L13 18.5v-13L7.8 9.5H4z"/><path d="M16.2 9a4.2 4.2 0 010 6"/></symbol>
-      <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M4 9.5v5h3.8L13 18.5v-13L7.8 9.5H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></symbol>
-      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.4"/><circle cx="8" cy="17" r="2.4"/></symbol>
-      <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
-      <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
-      <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.3 11h5.4"/></symbol>
-      <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></symbol>
-      <symbol id="i-book" viewBox="0 0 24 24"><path d="M3.5 5.5C6.3 4.4 9.4 4.5 12 6.2c2.6-1.7 5.7-1.8 8.5-.7v12.6c-2.8-1.1-5.9-1-8.5.7-2.6-1.7-5.7-1.8-8.5-.7V5.5z"/><path d="M12 6.2v12.6"/></symbol>
-      <symbol id="i-scroll" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="8" rx="1.8"/><rect x="6" y="13" width="12" height="8" rx="1.8"/></symbol>
-      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></symbol>
-      <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
-      <symbol id="i-install" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.8L12 15.2l4.5-4.4M5 19.5h14"/></symbol>
-      <symbol id="i-lantern" viewBox="0 0 24 24"><path d="M9 3.5h6M10.2 3.5v2M13.8 3.5v2"/><rect x="6" y="5.5" width="12" height="11" rx="5"/><path d="M12 5.5v11M9 16.5v2.5M15 16.5v2.5"/></symbol>
-    </defs>
-  </svg>
-
-  <div id="app">
-    <div class="backdrop" id="backdrop" aria-hidden="true"><img alt="" class="on"><img alt=""></div>
-    <canvas id="fx" aria-hidden="true"></canvas>
-
-    <!-- ============ Reading stage (flip mode) ============ -->
-    <main id="stage" aria-label="קורא הקומיקס — החלק לצדדים כדי לדפדף" tabindex="-1">
-      <div class="tilt" id="tilt">
-        <div class="book" id="book">
-          <div class="zoom" id="zoom">
-            <div class="leaf" id="leaf-next" data-role="next"><img alt="" decoding="async"><i class="shade"></i></div>
-            <div class="leaf" id="leaf-cur" data-role="cur"><img alt="" decoding="async"><i class="shade"></i></div>
-            <div class="leaf" id="leaf-prev" data-role="prev"><img alt="" decoding="async"><i class="shade"></i></div>
-          </div>
-          <div class="sheen" aria-hidden="true"></div>
-        </div>
-      </div>
-      <div class="ripples" id="ripples" aria-hidden="true"></div>
-    </main>
-
-    <!-- ============ Scroll (webtoon) mode ============ -->
-    <section id="scroll-view" aria-label="מצב גלילה" hidden>
-      <div class="scroll-list" id="scroll-list"></div>
-    </section>
-
-    <!-- ============ Top bar ============ -->
-    <header id="topbar" class="hud hud-top">
-      <button class="icon-btn" id="btn-pages" type="button" aria-label="עמודי הספר">
-        <svg class="ic"><use href="#i-grid"/></svg>
-      </button>
-      <div class="top-title" aria-live="off">
-        <span class="pill" id="top-pill">COVER</span>
-        <span class="loc" id="top-loc" dir="auto"></span>
-      </div>
-      <button class="icon-btn" id="btn-sound" type="button" aria-label="צליל: אפקטים ואווירה">
-        <svg class="ic"><use href="#i-sound-full"/></svg>
-      </button>
-      <button class="icon-btn" id="btn-settings" type="button" aria-label="הגדרות">
-        <svg class="ic"><use href="#i-sliders"/></svg>
-      </button>
+<body>
+  <main>
+    <header>
+      <h1>הקומיקסים של רועי</h1>
+      <p>סיפורים לקריאה בטלפון או במחשב, עם מוזיקה וצלילים.</p>
     </header>
-
-    <button id="zoom-chip" class="zoom-chip" type="button" aria-label="אפס זום">
-      <svg class="ic"><use href="#i-zoom-out"/></svg>
-      <span id="zoom-chip-text">×2.4</span>
-      <span>איפוס</span>
-    </button>
-
-    <!-- ============ Bottom dock ============ -->
-    <div id="dock" class="hud hud-bottom">
-      <button class="chip" id="chip" type="button">
-        <svg class="ic chip-ic" id="chip-ic"><use href="#i-lantern"/></svg>
-        <span class="chip-text">
-          <b id="chip-title" dir="auto"></b>
-          <small id="chip-loc" dir="auto"></small>
-        </span>
-        <span class="chip-cta" id="chip-cta">תקציר</span>
-      </button>
-
-      <div class="dock-row">
-        <button class="step-btn" id="btn-prev" type="button" aria-label="לעמוד הקודם">
-          <svg class="ic"><use href="#i-chev-l"/></svg>
-        </button>
-
-        <div class="scrub">
-          <div class="scrub-tip" id="scrub-tip" aria-hidden="true">
-            <img id="scrub-tip-img" alt="">
-            <span id="scrub-tip-text"></span>
-          </div>
-          <input type="range" id="scrubber" dir="ltr" min="0" max="12" step="1" value="0" aria-label="ניווט בין עמודים">
-          <div class="scrub-meta">
-            <span id="scrub-label"></span>
-            <span id="scrub-pct"></span>
-          </div>
+    <!-- a new comic is one more <li>, newest first -->
+    <ul>
+      <li><a href="bnei-brak/">
+        <img src="bnei-brak/assets/web/page_00.webp" width="864" height="1152" alt="הכריכה של המסע לבני ברק">
+        <div>
+          <h2>המסע לבני ברק</h2>
+          <p>עומר יצא לקנות גמרא ונעלי שבת. שישה עמודים.</p>
+          <span class="go">לקריאה</span>
         </div>
-
-        <button class="step-btn" id="btn-next" type="button" aria-label="לעמוד הבא">
-          <svg class="ic"><use href="#i-chev-r"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  </div>
-
-  <!-- ============ Sheets ============ -->
-  <div id="scrim" class="scrim"></div>
-
-  <section class="sheet" id="sheet-pages" role="dialog" aria-modal="true" aria-labelledby="pages-title" tabindex="-1">
-    <div class="sheet-grab"><i class="grab-bar"></i>
-      <div class="sheet-head">
-        <h2 id="pages-title">עמודי הספר</h2>
-        <button class="icon-btn small" type="button" data-close aria-label="סגור"><svg class="ic"><use href="#i-close"/></svg></button>
-      </div>
-    </div>
-    <div class="sheet-body"><div class="pages-grid" id="pages-grid"></div></div>
-  </section>
-
-  <section class="sheet" id="sheet-info" role="dialog" aria-modal="true" aria-labelledby="info-title" tabindex="-1">
-    <div class="sheet-grab"><i class="grab-bar"></i>
-      <div class="sheet-head">
-        <h2 id="info-title"></h2>
-        <button class="icon-btn small" type="button" data-close aria-label="סגור"><svg class="ic"><use href="#i-close"/></svg></button>
-      </div>
-    </div>
-    <div class="sheet-body">
-      <p class="info-loc" id="info-loc"></p>
-      <p class="info-text" id="info-text"></p>
-    </div>
-  </section>
-
-  <section class="sheet" id="sheet-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" tabindex="-1">
-    <div class="sheet-grab"><i class="grab-bar"></i>
-      <div class="sheet-head">
-        <h2 id="settings-title">הגדרות</h2>
-        <button class="icon-btn small" type="button" data-close aria-label="סגור"><svg class="ic"><use href="#i-close"/></svg></button>
-      </div>
-    </div>
-    <div class="sheet-body settings">
-      <div class="setting">
-        <div class="setting-label">צליל</div>
-        <div class="seg" id="seg-sound" role="radiogroup" aria-label="מצב צליל">
-          <button type="button" role="radio" data-value="off">כבוי</button>
-          <button type="button" role="radio" data-value="fx">אפקטים</button>
-          <button type="button" role="radio" data-value="full">אפקטים + אווירה</button>
+      </a></li>
+      <li><a href="china/">
+        <img src="china/assets/web/cover_01.webp" width="764" height="1024" alt="הכריכה של Roy's China Adventure">
+        <div>
+          <h2 dir="ltr">Roy's China Adventure</h2>
+          <p>רועי, 14 ימים בסין. 12 פרקים.</p>
+          <span class="go">לקריאה</span>
         </div>
-        <p class="setting-note">בטלפון במצב שקט ייתכן שלא יישמע צליל.</p>
-      </div>
-
-      <div class="setting">
-        <div class="setting-label">מצב קריאה</div>
-        <div class="seg" id="seg-mode" role="radiogroup" aria-label="מצב קריאה">
-          <button type="button" role="radio" data-value="flip"><svg class="ic"><use href="#i-book"/></svg> דפדוף</button>
-          <button type="button" role="radio" data-value="scroll"><svg class="ic"><use href="#i-scroll"/></svg> גלילה</button>
-        </div>
-      </div>
-
-      <button class="switch" id="sw-music" type="button" role="switch" aria-checked="true">
-        <span class="switch-text"><b>מוזיקת רקע</b><small>מנגינה סינית שמתחלפת לפי אווירת הפרק</small></span><i class="knob"></i>
-      </button>
-      <button class="switch" id="sw-haptics" type="button" role="switch" aria-checked="true">
-        <span class="switch-text"><b>רטט עדין</b><small id="haptics-note">תחושה בכל דפדוף ובקצה העמוד</small></span><i class="knob"></i>
-      </button>
-      <button class="switch" id="sw-particles" type="button" role="switch" aria-checked="true">
-        <span class="switch-text"><b>אפקטים חזותיים</b><small>שלג, פנסים, ערפל ואורות לפי הפרק</small></span><i class="knob"></i>
-      </button>
-      <button class="switch" id="sw-tilt" type="button" role="switch" aria-checked="true">
-        <span class="switch-text"><b>הטיית תנועה</b><small id="tilt-note">הספר זז קלות עם הטלפון והעכבר</small></span><i class="knob"></i>
-      </button>
-
-      <div class="setting-actions">
-        <button class="btn-row" id="btn-fullscreen" type="button"><svg class="ic"><use href="#i-fullscreen"/></svg> מסך מלא</button>
-        <button class="btn-row" id="btn-install" type="button" hidden><svg class="ic"><use href="#i-install"/></svg> התקנה כאפליקציה</button>
-        <p class="setting-note" id="install-ios-note" hidden>להתקנה ב-iPhone: לחצו על "שתף" ואז "הוסף למסך הבית".</p>
-        <p class="credits" dir="ltr">
-          Music: <a href="https://www.free-stock-music.com/fsm-team-asia.html" target="_blank" rel="noopener">"Asia"</a> by FSM Team (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)
-          and <a href="https://soundcloud.com/desperate-measurez" target="_blank" rel="noopener">"And The Sun Rises"</a> by Darren-Curtis (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>).
-          Royalty Free Music by <a href="https://www.free-stock-music.com" target="_blank" rel="noopener">free-stock-music.com</a>. Re-encoded to a smaller file size with fade-in/out added.
-        </p>
-        <a class="btn-row" href="review.html"><svg class="ic"><use href="#i-grid"/></svg> בחירת גרסאות (כלי עריכה)</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ Opening splash (also unlocks audio on first tap) ============ -->
-  <div id="splash" class="splash" role="dialog" aria-modal="true" aria-label="פתיחת הספר">
-    <div class="splash-card">
-      <p class="eyebrow">רומן גרפי · 12 פרקים · 14 ימים בסין</p>
-      <button class="cta primary" id="splash-open" type="button">
-        <svg class="ic"><use href="#i-sound-full"/></svg>
-        <span id="splash-open-label">פתחו את הספר</span>
-      </button>
-      <button class="cta ghost" id="splash-silent" type="button">קריאה בלי צליל</button>
-      <p class="hint">החליקו לצדדים כדי לדפדף · צביטה או הקשה כפולה להגדלה</p>
-    </div>
-  </div>
-
-  <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#fff;background:#06070a;font-family:sans-serif">הספר דורש JavaScript.</p></noscript>
-
-  <script src="js/core.js" defer></script>
-  <script src="js/bus.js" defer></script>
-  <script src="js/data.js" defer></script>
-  <script src="js/store.js" defer></script>
-  <script src="js/audio-engine.js" defer></script>
-  <script src="js/music.js" defer></script>
-  <script src="js/audio.js" defer></script>
-  <script src="js/haptics.js" defer></script>
-  <script src="js/fx.js" defer></script>
-  <script src="js/gestures.js" defer></script>
-  <script src="js/reader.js" defer></script>
-  <script src="js/scrollview.js" defer></script>
-  <script src="js/ui.js" defer></script>
-  <script src="js/app.js" defer></script>
+      </a></li>
+    </ul>
+  </main>
+  <script>
+    // the China book left an offline worker on this address; fetching sw.js again makes it remove itself
+    if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then((all) => all
+      .filter((r) => r.scope === new URL('./', location.href).href)
+      .forEach((r) => r.update())).catch(() => {});
+  </script>
 </body>
 </html>
