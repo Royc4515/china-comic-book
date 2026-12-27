@@ -33,6 +33,7 @@
   <!-- Icon sprite -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></symbol>
       <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></symbol>
       <symbol id="i-sound-full" viewBox="0 0 24 24"><path d="M4 9.5v5h3.8L13 18.5v-13L7.8 9.5H4z"/><path d="M16.2 9a4.2 4.2 0 010 6M18.8 6.4a8 8 0 010 11.2"/></symbol>
       <symbol id="i-sound-fx" viewBox="0 0 24 24"><path d="M4 9.5v5h3.8L13 18.5v-13L7.8 9.5H4z"/><path d="M16.2 9a4.2 4.2 0 010 6"/></symbol>
@@ -76,6 +77,9 @@
 
     <!-- ============ Top bar ============ -->
     <header id="topbar" class="hud hud-top">
+      <a class="icon-btn" id="btn-home" href="../" aria-label="לכל הקומיקסים" title="לכל הקומיקסים">
+        <svg class="ic"><use href="#i-home"/></svg>
+      </a>
       <button class="icon-btn" id="btn-pages" type="button" aria-label="עמודי הספר">
         <svg class="ic"><use href="#i-grid"/></svg>
       </button>
@@ -204,7 +208,6 @@
       </button>
 
       <div class="setting-actions">
-        <a class="btn-row" href="../"><svg class="ic"><use href="#i-grid"/></svg> לכל הקומיקסים</a>
         <button class="btn-row" id="btn-fullscreen" type="button"><svg class="ic"><use href="#i-fullscreen"/></svg> מסך מלא</button>
         <button class="btn-row" id="btn-install" type="button" hidden><svg class="ic"><use href="#i-install"/></svg> התקנה כאפליקציה</button>
         <p class="setting-note" id="install-ios-note" hidden>להתקנה ב-iPhone: לחצו על "שתף" ואז "הוסף למסך הבית".</p>
@@ -227,6 +230,7 @@
       </button>
       <button class="cta ghost" id="splash-silent" type="button">קריאה בלי צליל</button>
       <p class="hint">החליקו ימינה לעמוד הבא. צביטה או הקשה כפולה להגדלה</p>
+      <a class="home-link" href="../"><svg class="ic"><use href="#i-home"/></svg> לכל הקומיקסים</a>
     </div>
   </div>
 
