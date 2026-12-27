@@ -18,6 +18,8 @@ const SHELL = [
   'js/store.js',
   'js/audio-engine.js',
   'js/music.js',
+  'js/voices.js',
+  'js/voices-data.js',
   'js/audio.js',
   'js/haptics.js',
   'js/fx.js',

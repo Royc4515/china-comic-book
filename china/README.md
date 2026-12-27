@@ -42,6 +42,31 @@ js/ui.js, app.js      HUD, sheets, settings, wiring
 sw.js, manifest.webmanifest   offline + install
 ```
 
+### Mandarin calls
+
+One clip per call in `assets/voices/`, and `cry` in `js/data.js` picks the one for each page. To replace a clip, for example with a real recording, swap the wav and run `npm run voices` (needs ffmpeg).
+
+| Call | Who | Says | Meaning | When |
+|---|---|---|---|---|
+| `ganbei` | Jin | 来，干杯！ | Cheers! | page 1 |
+| `gugong` | Lao Feng | 这就是故宫！ | This is the Forbidden City! | page 2 |
+| `chong` | Jin | 冲啊！ | Charge! | page 3 |
+| `anxiri` | Mei | 安息日平安！ | Shabbat shalom! | page 4 |
+| `haokuai` | Mei | 哇，好快啊！ | Wow, so fast! | page 5 |
+| `piaoliang` | Mei | 太漂亮了！ | So beautiful! | page 6 |
+| `haoxiang` | Jin | 嗯，好香啊！ | Mmm, smells great! | page 7 |
+| `tianna` | Jin | 我的天哪！ | Oh my god! | page 8 |
+| `xiaoxin` | Lao Feng | 小心脚下！ | Watch your step! | page 9 |
+| `jiayou` | Lao Feng | 加油！加油！ | Keep going! | page 10 |
+| `haomei` | Mei | 哇，好美啊！ | Wow, how lovely! | page 11 |
+| `yilu` | Mei | 一路平安！ | Have a safe trip! | page 12 |
+| `nihao` | Mei | 你好！欢迎欢迎！ | Hello, welcome! | opening the book |
+| `nikan` | Mei | 你看，你看！ | Look, look! | zooming in |
+| `huan` | Mei | 换一个！ | Another one! | swapping the cover |
+| `aiya` | Jin | 哎呀！ | Oops! | no more pages that way |
+| `bieguan` | Jin | 哎，别关啊！ | Hey, don't turn it off! | music off |
+| `taibang` | Jin | 太棒了！ | Awesome! | sound, music or calls on |
+
 ### Commands
 
 ```bash
