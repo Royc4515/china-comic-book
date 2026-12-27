@@ -37,6 +37,7 @@
   <!-- Icon sprite -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></symbol>
       <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></symbol>
       <symbol id="i-sound-full" viewBox="0 0 24 24"><path d="M4 9.5v5h3.8L13 18.5v-13L7.8 9.5H4z"/><path d="M16.2 9a4.2 4.2 0 010 6M18.8 6.4a8 8 0 010 11.2"/></symbol>
       <symbol id="i-sound-fx" viewBox="0 0 24 24"><path d="M4 9.5v5h3.8L13 18.5v-13L7.8 9.5H4z"/><path d="M16.2 9a4.2 4.2 0 010 6"/></symbol>
@@ -82,6 +83,9 @@
 
     <!-- ============ Top bar ============ -->
     <header id="topbar" class="hud hud-top">
+      <a class="icon-btn" id="btn-home" href="../" aria-label="לכל הקומיקסים" title="לכל הקומיקסים">
+        <svg class="ic"><use href="#i-home"/></svg>
+      </a>
       <button class="icon-btn" id="btn-pages" type="button" aria-label="עמודי הספר">
         <svg class="ic"><use href="#i-grid"/></svg>
       </button>
@@ -215,7 +219,6 @@
           and <a href="https://soundcloud.com/desperate-measurez" target="_blank" rel="noopener">"And The Sun Rises"</a> by Darren-Curtis (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>).
           Royalty Free Music by <a href="https://www.free-stock-music.com" target="_blank" rel="noopener">free-stock-music.com</a>. Re-encoded to a smaller file size with fade-in/out added.
         </p>
-        <a class="btn-row" href="../"><svg class="ic"><use href="#i-grid"/></svg> לכל הקומיקסים</a>
         <a class="btn-row" href="review.html"><svg class="ic"><use href="#i-grid"/></svg> בחירת גרסאות (כלי עריכה)</a>
       </div>
     </div>
@@ -231,6 +234,7 @@
       </button>
       <button class="cta ghost" id="splash-silent" type="button">קריאה בלי צליל</button>
       <p class="hint">החליקו לצדדים כדי לדפדף · צביטה או הקשה כפולה להגדלה</p>
+      <a class="home-link" href="../"><svg class="ic"><use href="#i-home"/></svg> לכל הקומיקסים</a>
     </div>
   </div>
 

@@ -424,6 +424,8 @@ body.is-zoomed.hud-off .zoom-chip { top: calc(var(--safe-t) + 14px); }
 @keyframes rise { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: none; } }
 .eyebrow { font-size: 0.8rem; letter-spacing: 0.4px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
 .hint { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+.home-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; color: #fff; font-size: 0.9rem; font-weight: 600; text-decoration: none; }
+.home-link .ic { width: 20px; height: 20px; }
 .cta {
   display: flex;
   align-items: center;
@@ -519,3 +521,6 @@ body.mode-scroll .hud-bottom { background: linear-gradient(0deg, rgba(5, 6, 10, 
   .sheet, .scrim, .hud, .toast, .zoom-chip, .chip, .icon-btn { transition-duration: 0.01s; }
   .tilt { transition: none; }
 }
+
+/* the smallest phones: four buttons and the page number share one row */
+@media (max-width: 350px) { .hud-top .icon-btn { width: 40px; } }
