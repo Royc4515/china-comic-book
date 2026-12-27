@@ -16,7 +16,8 @@
     particles: store.get('particles', !fx.reducedMotion),
     tilt: store.get('tilt', !fx.reducedMotion && !fx.needsOrientationPermission),
     mode: store.get('mode', 'flip'),
-    music: store.get('music', true)
+    music: store.get('music', true),
+    voices: store.get('voices', true)
   };
 
   const SOUND_LABELS = { full: 'צליל: אפקטים ואווירה', fx: 'צליל: אפקטים בלבד', off: 'צליל: כבוי' };
@@ -34,6 +35,7 @@
   function setSwitch(btn, on) { btn.setAttribute('aria-checked', String(!!on)); }
 
   function applyMusic(on) { state.music = on; store.set('music', on); audio.setMusic(on); setSwitch($('#sw-music'), on); }
+  function applyVoices(on) { state.voices = on; store.set('voices', on); audio.setVoices(on); setSwitch($('#sw-voices'), on); }
   function applyHaptics(on) { state.haptics = on; store.set('haptics', on); haptics.setEnabled(on); setSwitch($('#sw-haptics'), on); }
   function applyParticles(on) { state.particles = on; store.set('particles', on); fx.setParticles(on); setSwitch($('#sw-particles'), on); }
   function applyTilt(on) { state.tilt = on; store.set('tilt', on); fx.setTilt(on); setSwitch($('#sw-tilt'), on); }
@@ -90,6 +92,14 @@
     else reader.prev();
   }
 
+  // ---------- spoken calls ----------
+  let cryTimer = 0;
+  /** What a character says on this page. Waits a moment, so flipping fast does not start a choir. */
+  function cryFor(index) {
+    clearTimeout(cryTimer);
+    cryTimer = setTimeout(() => audio.say(pages[index].cry, { urgent: true }), 260);
+  }
+
   // ---------- reader / UI events ----------
   bus.on('change', ({ index, coverIdx }) => {
     ui.updatePage(index, coverIdx);
@@ -99,15 +109,17 @@
 
   bus.on('turn:start', ({ dir, from, to, source, velocity }) => {
     const intensity = source === 'drag' ? core.clamp(0.4 + velocity * 260, 0.4, 1) : 0.62;
+    clearTimeout(cryTimer);
     audio.turn({ dir, intensity });
     haptics.turn();
     ui.touchStage();
   });
-  bus.on('turn:end', ({ index }) => {
+  bus.on('turn:end', ({ index, dir }) => {
     audio.land({ intensity: 0.6 });
     if (index === LAST) { audio.chime(index); haptics.success(); }
+    if (dir === 'next') cryFor(index);
   });
-  bus.on('edge:bump', () => { audio.bump(); haptics.thud(); });
+  bus.on('edge:bump', () => { audio.bump(); audio.say('aiya'); haptics.thud(); });
   bus.on('drag:detent', ({ armed }) => { haptics.tick(); if (armed) audio.tick(); });
   bus.on('drag:start', () => fx.setTiltActive(false));
   bus.on('drag:end', () => fx.setTiltActive(!reader.zoomed));
@@ -117,12 +129,12 @@
   bus.on('zoom', (z) => {
     ui.setZoom(z);
     fx.setTiltActive(!z.zoomed);
-    if (z.zoomed !== wasZoomed) { wasZoomed = z.zoomed; audio.zoom(z.zoomed); haptics.tap(); }
+    if (z.zoomed !== wasZoomed) { wasZoomed = z.zoomed; audio.zoom(z.zoomed); if (z.zoomed) audio.say('nikan'); haptics.tap(); }
   });
 
   bus.on('tap:center', () => { if (reader.zoomed) return; audio.tap(); ui.toggleHud(); });
   bus.on('swipe:up', () => (reader.index === 0 ? swapCover() : ui.openSheet('sheet-info')));
-  bus.on('cover', ({ coverIdx }) => { audio.cover(); haptics.soft(); scrollview.refreshCover(); ui.updatePage(position(), coverIdx); });
+  bus.on('cover', ({ coverIdx }) => { audio.cover(); audio.say('huan'); haptics.soft(); scrollview.refreshCover(); ui.updatePage(position(), coverIdx); });
 
   bus.on('sheet:open', () => { audio.tap(); haptics.tap(); });
   bus.on('sheet:close', () => audio.tap());
@@ -132,11 +144,14 @@
   bus.on('scrub:commit', ({ value }) => { go(value, 'scrub'); if (Math.abs(value - position()) > 1) audio.chime(value); });
 
   // scroll mode keeps the HUD, theme and progress in sync
+  let lastScrolled = 0;
   bus.on('scroll:index', ({ index }) => {
     ui.updatePage(index, reader.coverIdx);
     applyTheme(index);
     syncPosition(index);
     audio.tick();
+    if (index > lastScrolled) cryFor(index);
+    lastScrolled = index;
   });
   let hudLockedByScroll = false;
   bus.on('scroll:dir', ({ dir, atTop }) => {
@@ -145,6 +160,9 @@
   });
 
   function swapCover() { reader.swapCover(); }
+
+  /** Sound was just switched on; the context may still be waking up. */
+  const thanks = () => audio.unlock({ explicit: true }).then((ok) => { if (ok) audio.say('taibang', { urgent: true }); });
 
   // ---------- DOM wiring ----------
   function bindControls() {
@@ -159,6 +177,7 @@
       const next = core.nextSoundMode(state.sound);
       applySound(next, { explicit: true });
       ui.toast(SOUND_LABELS[next]);
+      if (next === 'full') thanks();
       haptics.tap();
     });
 
@@ -170,7 +189,13 @@
       if (b.dataset.value !== state.mode) { setMode(b.dataset.value); haptics.tap(); audio.tap(); }
     }));
 
-    $('#sw-music').addEventListener('click', () => { applyMusic(!state.music); haptics.tap(); if (state.music && state.sound !== 'off') audio.unlock({ explicit: true }); });
+    $('#sw-music').addEventListener('click', () => {
+      applyMusic(!state.music);
+      haptics.tap();
+      if (state.music && state.sound !== 'off') audio.unlock({ explicit: true });
+      if (state.music) thanks(); else audio.say('bieguan', { urgent: true });   // Jin: "hey, don't turn it off!"
+    });
+    $('#sw-voices').addEventListener('click', () => { applyVoices(!state.voices); haptics.tap(); thanks(); });
     $('#sw-haptics').addEventListener('click', () => { applyHaptics(!state.haptics); haptics.tap(); });
     $('#sw-particles').addEventListener('click', () => { applyParticles(!state.particles); haptics.tap(); });
     $('#sw-tilt').addEventListener('click', async () => {
@@ -264,7 +289,7 @@
     $('#splash-open').addEventListener('click', () => {
       applySound(state.sound === 'off' ? 'full' : state.sound, { explicit: true });
       haptics.success();
-      audio.unlock({ explicit: true }).then((ok) => { if (ok) audio.open(); });
+      audio.unlock({ explicit: true }).then((ok) => { if (!ok) return; audio.open(); setTimeout(() => audio.say('nihao'), 1100); });
       rearmTilt();
       enterBook();
     });
@@ -276,7 +301,7 @@
   function warmCache() {
     const c = navigator.connection;
     if (!('serviceWorker' in navigator) || (c && (c.saveData || /(^|-)2g$|3g/.test(c.effectiveType || '')))) return;
-    const urls = pages.map((p, i) => reader.srcFor(i)).concat(pages.map((p) => p.thumb), ['assets/music/asia.mp3', 'assets/music/sunrise.mp3']);
+    const urls = pages.map((p, i) => reader.srcFor(i)).concat(pages.map((p) => p.thumb).filter(Boolean), ['assets/music/asia.mp3', 'assets/music/sunrise.mp3']);
     let i = 0;
     const next = () => {
       if (i >= urls.length) return;
@@ -331,9 +356,11 @@
     fx.setTilt(state.tilt);
     if (state.tilt && !fx.needsOrientationPermission) fx.enableOrientation();
     audio.setMusic(state.music);
+    audio.setVoices(state.voices);
     audio.setMode(state.sound);
     ui.setSoundMode(state.sound);
     setSwitch($('#sw-music'), state.music);
+    setSwitch($('#sw-voices'), state.voices);
     setSwitch($('#sw-haptics'), state.haptics);
     setSwitch($('#sw-particles'), state.particles);
     setSwitch($('#sw-tilt'), state.tilt);

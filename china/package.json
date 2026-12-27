@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node serve-review.js",
     "optimize": "node scripts/optimize-images.mjs",
+    "voices": "python3 scripts/pack_voices.py",
     "test": "node --test"
   },
   "devDependencies": {

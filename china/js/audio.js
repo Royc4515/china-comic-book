@@ -13,6 +13,8 @@
   let music = null;
   // With music playing, only non-tonal beds stay: the synth pads would fight the recorded melody.
   const TEXTURE_BEDS = new Set(['wind', 'city', 'train']);
+  let voices = null;
+  let voicesOn = true;
   let warned = false;
 
   const warnOnce = (err) => {
@@ -49,6 +51,7 @@
       ctx = new Ctor({ latencyHint: 'interactive' });
       engine = RCB.createAudioEngine(ctx);
       music = RCB.createMusic ? RCB.createMusic(ctx, engine.nodes.master) : null;
+      voices = RCB.createVoices ? RCB.createVoices(ctx, engine.nodes.sfxBus) : null;
       applyLevels();
       syncBed();
       syncMusic();
@@ -70,7 +73,7 @@
     get mode() { return mode; },
     get unlocked() { return !!ctx && ctx.state === 'running'; },
     /** Diagnostics for tests and bug reports. */
-    status() { return { mode, ctx: ctx && ctx.state, bed: wantedBed, track: wantedTrack, musicOn, music: music && music.status() }; },
+    status() { return { mode, ctx: ctx && ctx.state, bed: wantedBed, track: wantedTrack, musicOn, music: music && music.status(), voices: voices && voices.status() }; },
 
     /** Must be called from inside a user gesture (tap) the first time. */
     unlock({ explicit = false } = {}) {
@@ -112,6 +115,14 @@
       syncBed();
       syncMusic();
     },
+
+    setVoices(on) {
+      voicesOn = !!on;
+      if (!on && voices) voices.stop();
+    },
+
+    /** A Mandarin call by name, see js/voices.js. */
+    say: guard((id, opts) => { if (voicesOn && voices && id) voices.say(id, opts).catch(warnOnce); }),
 
     turn: guard((opts) => engine.sfx.turn(opts)),
     land: guard((opts) => engine.sfx.land(opts)),
