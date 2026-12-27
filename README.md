@@ -1,6 +1,6 @@
 # הקומיקסים של רועי
 
-כל הקומיקסים במקום אחד. לקריאה: https://royc4515.github.io/china-comic-book/
+כל הקומיקסים במקום אחד. לקריאה: https://royc4515.github.io/roy-comics/
 
 | Folder | Comic |
 |---|---|

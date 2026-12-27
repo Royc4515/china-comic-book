@@ -1,7 +1,7 @@
 # המסע לבני ברק
 
 קומיקס אינטראקטיבי: שישה עמודים ושתי כריכות על עומר, שיצא לקנות גמרא ונעלי שבת.
-לקריאה: https://royc4515.github.io/china-comic-book/bnei-brak/
+לקריאה: https://royc4515.github.io/roy-comics/bnei-brak/
 
 It uses the same reader as `../china`, turned right to left. No build step: plain HTML, CSS and JS.
 
