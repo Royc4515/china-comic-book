@@ -3,7 +3,7 @@
 קומיקס אינטראקטיבי: שישה עמודים ושתי כריכות על עומר, שיצא לקנות גמרא ונעלי שבת.
 לקריאה: https://royc4515.github.io/china-comic-book/bnei-brak/
 
-It uses the same reader as the China book in the parent folder, turned right to left. No build step: plain HTML, CSS and JS.
+It uses the same reader as `../china`, turned right to left. No build step: plain HTML, CSS and JS.
 
 | To change | Edit | Then run |
 |---|---|---|
